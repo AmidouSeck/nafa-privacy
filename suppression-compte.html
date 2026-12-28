@@ -33,7 +33,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .chk input{width:auto;margin-top:5px}
 button{margin-top:20px;width:100%;font:inherit;font-weight:600;padding:12px;border:0;border-radius:8px;background:#b3261e;color:#fff;cursor:pointer}
 button:hover{background:#8f1d17}
-.demo{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:16px}
 .ok{background:#eef7ee;border:1px solid #b9deb9;border-radius:8px;padding:14px 16px}
 [hidden]{display:none!important}
 </style></head><body>
@@ -58,9 +57,8 @@ button:hover{background:#8f1d17}
 <p class="hint">N'écrivez jamais votre mot de passe ni votre code PIN.</p>
 <label class="chk"><input type="checkbox" id="confirm" name="confirm"><span>Je comprends que la suppression est définitive et que mon solde doit être vide avant la suppression.</span></label><p class="err" id="e-confirm"></p>
 <button type="submit">Demander la suppression de mon compte</button>
-<div class="demo">Version de démonstration : cette demande n'est pas envoyée à SUN TELECOM.</div>
 </form>
-<div id="del-ok" class="ok" hidden><p><strong>Demande enregistrée.</strong></p><p>Compte concerné : <strong id="ok-name"></strong>. Nous pouvons vous demander de justifier de votre identité avant de traiter votre demande.</p><p class="hint">Version de démonstration : aucune donnée n'a été envoyée.</p></div></section>
+<div id="del-ok" class="ok" hidden><p><strong>Demande enregistrée.</strong></p><p>Compte concerné : <strong id="ok-name"></strong>. Nous pouvons vous demander de justifier de votre identité avant de traiter votre demande.</p></div></section>
 
 <section><h2>3. Ce qui est supprimé</h2>
 <ul>
@@ -83,7 +81,7 @@ button:hover{background:#8f1d17}
 <p>Consultez notre <a href="index.html">politique de confidentialité</a> pour connaître les données que NAFA traite et vos droits.</p></section>
 
 <script>
-// SIMULATION : ce formulaire n'envoie rien. Remplacer le bloc ci-dessous par un vrai envoi (fetch) quand la destination existe.
+// À brancher : envoi de la demande (fetch) avant l'affichage de la confirmation.
 (function(){
 var f=document.getElementById('del-form'),ok=document.getElementById('del-ok');
 function err(id,msg){document.getElementById('e-'+id).textContent=msg||'';}

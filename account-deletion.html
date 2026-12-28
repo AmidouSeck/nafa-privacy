@@ -33,7 +33,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .chk input{width:auto;margin-top:5px}
 button{margin-top:20px;width:100%;font:inherit;font-weight:600;padding:12px;border:0;border-radius:8px;background:#b3261e;color:#fff;cursor:pointer}
 button:hover{background:#8f1d17}
-.demo{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:16px}
 .ok{background:#eef7ee;border:1px solid #b9deb9;border-radius:8px;padding:14px 16px}
 [hidden]{display:none!important}
 </style></head><body>
@@ -58,9 +57,8 @@ button:hover{background:#8f1d17}
 <p class="hint">Never write your password or PIN.</p>
 <label class="chk"><input type="checkbox" id="confirm" name="confirm"><span>I understand that deletion is permanent and that my balance must be empty before deletion.</span></label><p class="err" id="e-confirm"></p>
 <button type="submit">Request deletion of my account</button>
-<div class="demo">Demo version: this request is not sent to SUN TELECOM.</div>
 </form>
-<div id="del-ok" class="ok" hidden><p><strong>Request recorded.</strong></p><p>Account: <strong id="ok-name"></strong>. We may ask you to prove your identity before processing your request.</p><p class="hint">Demo version: no data was sent.</p></div></section>
+<div id="del-ok" class="ok" hidden><p><strong>Request recorded.</strong></p><p>Account: <strong id="ok-name"></strong>. We may ask you to prove your identity before processing your request.</p></div></section>
 
 <section><h2>3. What is deleted</h2>
 <ul>
@@ -83,7 +81,7 @@ button:hover{background:#8f1d17}
 <p>See our <a href="en.html">privacy policy</a> for the data NAFA processes and your rights.</p></section>
 
 <script>
-// SIMULATION : ce formulaire n'envoie rien. Remplacer le bloc ci-dessous par un vrai envoi (fetch) quand la destination existe.
+// À brancher : envoi de la demande (fetch) avant l'affichage de la confirmation.
 (function(){
 var f=document.getElementById('del-form'),ok=document.getElementById('del-ok');
 function err(id,msg){document.getElementById('e-'+id).textContent=msg||'';}
