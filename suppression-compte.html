@@ -23,6 +23,19 @@ a{color:var(--blue)}
 .lang{float:right;color:#fff;font-size:14px}
 footer{color:var(--muted);font-size:14px;text-align:center;padding:0 20px 40px}
 ol{padding-left:22px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9ccd3;border-radius:8px;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.row{display:flex;gap:12px}.row>div{flex:1}.row>div.narrow{flex:0 0 110px}
+.hint{color:var(--muted);font-size:14px;margin:4px 0 0}
+.err{color:#b3261e;font-size:14px;margin:4px 0 0;min-height:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}
+.chk input{width:auto;margin-top:5px}
+button{margin-top:20px;width:100%;font:inherit;font-weight:600;padding:12px;border:0;border-radius:8px;background:#b3261e;color:#fff;cursor:pointer}
+button:hover{background:#8f1d17}
+.demo{background:#fff8e1;border:1px solid #f0d98a;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:16px}
+.ok{background:#eef7ee;border:1px solid #b9deb9;border-radius:8px;padding:14px 16px}
+[hidden]{display:none!important}
 </style></head><body>
 <header><div class="in"><a class="lang" href="account-deletion.html">English</a>
 <h1>Suppression de compte</h1>
@@ -32,13 +45,22 @@ ol{padding-left:22px}
 <section><h2>1. Demander la suppression de votre compte</h2>
 <p>Cette page explique comment demander la suppression de votre compte <strong>NAFA</strong> (application mobile com.suntelecom.nafa, éditée par <strong>SUN TELECOM</strong>) et des données associées.</p></section>
 
-<section><h2>2. Comment faire la demande</h2>
-<ol>
-<li>Écrivez à SUN TELECOM à l'<strong>adresse e-mail du développeur indiquée sur la fiche de l'application NAFA dans Google Play et l'App Store</strong>.</li>
-<li>Donnez comme objet « <strong>Demande de suppression de compte NAFA</strong> ».</li>
-<li>Indiquez dans le message : votre <strong>prénom et nom</strong>, le <strong>numéro de téléphone du compte</strong> (avec l'indicatif du pays) et, si vous le connaissez, l'identifiant de votre wallet.</li>
-</ol>
-<p>Pour protéger votre compte, nous pouvons vous demander de justifier de votre identité avant de traiter la demande. Ne nous envoyez <strong>jamais</strong> votre mot de passe ni votre code PIN : nous ne vous les demanderons pas.</p></section>
+<section><h2>2. Faire la demande</h2>
+<form id="del-form" novalidate>
+<div class="row"><div><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name"><p class="err" id="e-prenom"></p></div>
+<div><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name"><p class="err" id="e-nom"></p></div></div>
+<div class="row"><div class="narrow"><label for="ind">Indicatif</label><input id="ind" name="ind" value="242" inputmode="numeric"></div>
+<div><label for="tel">Numéro de téléphone du compte</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="061234567"><p class="err" id="e-tel"></p></div></div>
+<label for="wid">Identifiant du wallet <span style="font-weight:400;color:var(--muted)">(facultatif)</span></label><input id="wid" name="wid" inputmode="numeric">
+<label for="motif">Motif <span style="font-weight:400;color:var(--muted)">(facultatif)</span></label>
+<select id="motif" name="motif"><option value="">Choisir…</option><option>Je n'utilise plus l'application</option><option>Je change de numéro de téléphone</option><option>Je ne souhaite plus partager mes données</option><option>Autre</option></select>
+<label for="msg">Précisions <span style="font-weight:400;color:var(--muted)">(facultatif)</span></label><textarea id="msg" name="msg" rows="3"></textarea>
+<p class="hint">N'écrivez jamais votre mot de passe ni votre code PIN.</p>
+<label class="chk"><input type="checkbox" id="confirm" name="confirm"><span>Je comprends que la suppression est définitive et que mon solde doit être vide avant la suppression.</span></label><p class="err" id="e-confirm"></p>
+<button type="submit">Demander la suppression de mon compte</button>
+<div class="demo">Version de démonstration : cette demande n'est pas envoyée à SUN TELECOM.</div>
+</form>
+<div id="del-ok" class="ok" hidden><p><strong>Demande enregistrée.</strong></p><p>Compte concerné : <strong id="ok-name"></strong>. Nous pouvons vous demander de justifier de votre identité avant de traiter votre demande.</p><p class="hint">Version de démonstration : aucune donnée n'a été envoyée.</p></div></section>
 
 <section><h2>3. Ce qui est supprimé</h2>
 <ul>
@@ -60,4 +82,23 @@ ol{padding-left:22px}
 <section><h2>6. Pour en savoir plus</h2>
 <p>Consultez notre <a href="index.html">politique de confidentialité</a> pour connaître les données que NAFA traite et vos droits.</p></section>
 
+<script>
+// SIMULATION : ce formulaire n'envoie rien. Remplacer le bloc ci-dessous par un vrai envoi (fetch) quand la destination existe.
+(function(){
+var f=document.getElementById('del-form'),ok=document.getElementById('del-ok');
+function err(id,msg){document.getElementById('e-'+id).textContent=msg||'';}
+f.addEventListener('submit',function(ev){
+ev.preventDefault();var bad=false;
+['prenom','nom','tel'].forEach(function(k){err(k,'');});err('confirm','');
+if(!f.prenom.value.trim()){err('prenom','Champ obligatoire');bad=true;}
+if(!f.nom.value.trim()){err('nom','Champ obligatoire');bad=true;}
+var d=f.tel.value.replace(/\D/g,'');
+if(d.length<6||d.length>12){err('tel','Numéro invalide (6 à 12 chiffres)');bad=true;}
+if(!f.confirm.checked){err('confirm','Veuillez cocher cette case');bad=true;}
+if(bad){return;}
+document.getElementById('ok-name').textContent=f.prenom.value.trim()+' '+f.nom.value.trim();
+f.hidden=true;ok.hidden=false;ok.scrollIntoView({behavior:'smooth'});
+});
+})();
+</script>
 </main><footer>© SUN TELECOM · NAFA</footer></body></html>
